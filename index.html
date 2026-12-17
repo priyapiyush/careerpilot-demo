@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>CareerPilot · Interactive demo</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123934;--green:#006957;--mint:#daf4e5;--muted:#516864;--line:#d7e2db;--paper:#f5f7f2}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,select,input{padding:10px 14px;border-radius:9px;border:1px solid var(--line);background:white;font-weight:600}
+button:hover,select:hover{border-color:var(--green);background:#eef7f2}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #cf8525;outline-offset:2px}
+header{background:white;border-bottom:1px solid var(--line)}
+main,header>div,footer{max-width:1190px;margin:auto;padding:0 4%}
+.row,nav,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .row{min-height:76px;padding-block:14px}
+.logo{display:flex;align-items:center;font-size:22px;letter-spacing:-1px;gap:9px;font-weight:800}
+.label{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800}
+.demo{color:#71511c;background:#fff1cc;padding:5px 9px;border-radius:6px}
+.push{margin-left:auto}
+.text{border:none;color:var(--green);background:transparent}
+.hero{margin:24px 0;background:#103f39;border-radius:20px;color:white;overflow:hidden;position:relative;padding:32px}
+.hero article{position:relative;max-width:66%;z-index:1}
+.hero svg{position:absolute;height:100%;width:47%;right:-1%;top:0}
+.hero .label{color:#b2edc8}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(31px,4vw,47px)/1.1 Georgia,serif;letter-spacing:-1px;margin:10px 0}
+.hero p{color:#e0efe7;font-size:14px;max-width:510px}
+nav{gap:18px;border-bottom:1px solid var(--line);margin-bottom:19px}
+nav button{background:none;border:none;border-radius:0;padding:10px 2px 13px;color:var(--muted);border-bottom:3px solid transparent}
+nav [aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.count{display:inline-block;background:#e2ebe4;border-radius:12px;min-width:24px;padding:1px 6px;font-size:12px;margin-left:3px}
+.tools{margin-bottom:18px}
+input{flex:1;min-width:155px;font-weight:400}
+select{min-width:118px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:20px;align-items:start}
+#list{display:grid;gap:11px;max-height:690px;overflow:auto;padding:4px}
+.card{display:block;width:100%;text-align:left;border-radius:14px;padding:17px;font-weight:400}
+.card[aria-pressed=true]{box-shadow:0 0 0 1px var(--green);border-color:var(--green);background:#fafffc}
+h2{font-size:22px;line-height:1.23;letter-spacing:-.6px;margin:11px 0 6px}
+.card strong{display:block;font-size:17px;line-height:1.3;margin:11px 0 4px;letter-spacing:-.35px}
+.org{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+.mark{display:grid;place-items:center;border-radius:9px;height:33px;width:33px;font-size:13px;background:#dfebfa;color:#345581}
+.c1{background:#f8e6d4;color:#7a4728}.c2{background:#e6e0f9;color:#5d4686}
+.score{background:var(--mint);color:#075b44;border-radius:7px;font-size:12px;padding:4px 8px;font-weight:700}
+small,.sub,footer{color:var(--muted);font-size:13px}
+#detail,.empty,dialog{background:white;border-radius:15px;border:1px solid var(--line);padding:24px;overflow-wrap:anywhere}
+#detail p,dialog p{font-size:14px;margin:7px 0 13px}
+h3{margin:18px 0 6px;font-size:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{padding:4px 9px;border-radius:6px;background:#edf3ed;color:#345c50;font-size:13px}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:#004d41}
+.actions{margin-top:20px}
+.note{background:#fffaec;padding:12px;border-radius:9px;color:#785123;font-size:13px}
+textarea{border:1px solid #adc1b6;width:100%;border-radius:9px;padding:13px;line-height:1.55;min-height:225px;resize:vertical;font-size:14px}
+footer{padding-block:20px 28px}
+dialog{max-width:min(490px,94%);color:var(--ink)}
+dialog::backdrop{background:#112c29a1}
+[hidden]{display:none!important}
+@media(max-width:820px){.grid{grid-template-columns:1fr}#list{max-height:342px}.hero article{max-width:82%}.hero svg{opacity:.38}.hero{padding:23px}nav{gap:12px}nav button{font-size:14px}.tools input{flex-basis:100%}.tools select{flex:1;min-width:130px}#detail{padding:18px}}
+@media(max-width:480px){.hero article{max-width:100%}.hero svg{display:none}.hero{margin:14px 0}.label{letter-spacing:1px}.logo{font-size:19px}header button{font-size:13px;padding:7px}nav{gap:9px}nav button{font-size:13px}.count{margin:0;font-size:11px;min-width:17px}.tools select{width:45%;font-size:13px;padding:9px}.card{padding:14px}header .row{gap:7px}}
+</style>
+</head>
+<body>
+<header><div class="row">
+<div class="logo"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006957"/><path d="M6 16 30 6 20 30 16 20Z" fill="#c5f6be"/><path d="m16 20 14-14-18 12Z" fill="#388f7b"/></svg>CareerPilot</div>
+<span class="demo label">Demo</span>
+<button class="push" id="profile">Sample profile</button>
+</div></header>
+<main>
+<section class="hero">
+<svg viewBox="0 0 480 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g fill="none" stroke="#6aa598" opacity=".38"><circle cx="361" cy="104" r="76"/><circle cx="361" cy="104" r="113"/><circle cx="361" cy="104" r="152"/><circle cx="361" cy="104" r="190"/><circle cx="361" cy="104" r="230"/></g>
+<path d="M36 161C121 77 223 98 197 148S88 149 183 123Q259 103 349 93" fill="none" stroke="#b8e7be" stroke-width="2" stroke-dasharray="5 6"/><circle fill="#f4be61" cx="36" cy="161" r="5"/>
+<g transform="rotate(17 360 101)"><path d="M289 96 422 37 366 174 348 115Z" fill="#c4efb9"/><path d="M348 115 422 37 320 106Z" fill="#70bca3"/><path d="m348 115 18 59 56-137Z" fill="#f4f8d8"/><path d="m348 115-28-9 2 31Z" fill="#3c9287"/></g></svg>
+<article><div class="label">3 search agents &nbsp; / &nbsp; 4 countries</div>
+<h1>Explore your next role.</h1>
+<p>Compare sample jobs, review a draft and try the approval process. All data is fictional. Nothing gets sent.</p></article>
+</section>
+<nav aria-label="Application stage" id="tabs"></nav>
+<div class="tools">
+<input type="search" id="query" aria-label="Search roles, skills or cities" placeholder="Search roles, skills or cities">
+<select id="track" aria-label="Agent"><option value="">All agents</option><option>Teaching</option><option>Research</option><option>Industry</option></select>
+<select id="country" aria-label="Country"><option value="">All countries</option><option>India</option><option>USA</option><option>Canada</option><option>UAE</option></select>
+<button class="text" id="clear">Clear filters</button></div>
+<div class="grid"><div id="list" aria-label="Job matches"></div><section id="detail" aria-live="polite" aria-label="Selected position" tabindex="-1"></section></div>
+</main>
+<footer class="row">Interactive sample · Changes last until reload.<button class="text push" id="reset">Reset demo</button></footer>
+<dialog id="person"><div class="label">Fictional candidate</div><h2>Alex Morgan</h2><p>Computational biologist with a doctorate in applied biology. Alex teaches statistics, builds research software and studies crop data.</p><div class="tags" id="skills"></div><h3>How matching works</h3><p>The score is the share of five example skills matched. It does not predict hiring. The demo uses static examples and templates, with no live job search or personal accounts.</p><form method="dialog"><button class="primary">Close</button></form></dialog>
+<script>
+const skills=['Python','R','Statistics','Plant science','Genomics','Teaching','Mentoring','Data visualisation','SQL','Machine learning','Scientific writing','Research software'];
+const jobs=[
+['Teaching','Canada','Calgary','Prairie Sky University','Assistant Professor, Computational Biology','Teaching|Python|Genomics|Mentoring|Statistics','teach an applied genomics course and guide student projects','Confirm the teaching load and expectations for a new research group.'],
+['Industry','India','Bengaluru','Cedarline Analytics','Bioinformatics Scientist','Python|Genomics|SQL|Research software|Cloud computing','build reliable reports for crop research teams','Ask which cloud platforms the team uses.'],
+['Research','USA','Madison','Northfork Research Institute','Postdoctoral Fellow, Plant Data Science','Plant science|R|Machine learning|Scientific writing|Statistics','study how well crop models generalise across growing seasons','Check the PhD eligibility window before applying.'],
+['Teaching','UAE','Abu Dhabi','Dunecrest College','Lecturer in Biotechnology','Teaching|Plant science|Mentoring|Data visualisation|Lab instruction','connect biological concepts with practical data analysis','Check whether practical laboratory instruction is required.'],
+['Research','Canada','Ottawa','Juniper Field Centre','Research Scientist, Crop Genomics','Genomics|Plant science|Python|Statistics|Grant management','evaluate crop datasets and communicate results to partners','Check the level of budget ownership.'],
+['Teaching','India','Pune','Monsoon Ridge University','Faculty Member, Biological Data Science','Teaching|R|Statistics|Data visualisation|Mentoring','design introductory courses for life science students','Confirm the mix of undergraduate and postgraduate teaching.'],
+['Industry','USA','Boston','Trellis Peak Bio','Scientific Software Engineer','Python|SQL|Research software|Cloud computing|DevOps','improve software for research teams','Confirm production engineering and work authorisation requirements.'],
+['Research','UAE','Al Ain','Oasis Field Institute','Postdoctoral Fellow, Crop Analytics','Plant science|Statistics|Python|Scientific writing|Field trials','investigate patterns in agricultural field data','Check eligibility, contract duration and field travel.'],
+['Teaching','USA','Seattle','Harbour Fern University','Assistant Professor, Bioinformatics','Genomics|Mentoring|Python|Teaching|Grant management','mentor researchers and teach reproducible computing','Ask about the balance between research and teaching.'],
+['Research','India','Hyderabad','Deccan Grove Centre','Staff Scientist, Computational Genomics','Genomics|Research software|Scientific writing|R|Python','support collaborative genomics projects','Confirm the scope of the staff appointment.'],
+['Industry','UAE','Dubai','Saffron Arc Data','Machine Learning Scientist','Python|Machine learning|SQL|Data visualisation|MLOps','evaluate prediction models for agricultural planning','Clarify responsibility for deployment and monitoring.'],
+['Industry','Canada','Toronto','Maple Orbit Bio','Genomics Data Analyst','Statistics|Genomics|SQL|R|Clinical reporting','prepare interpretable reports from complex datasets','Check whether clinical reporting experience is mandatory.']
+].map(([track,country,city,org,title,required,goal,check],id)=>{
+ const all=required.split('|'), hits=all.filter(x=>skills.includes(x)), gaps=all.filter(x=>!skills.includes(x));
+ return {id,track,country,city,org,title,goal,check,hits,gaps,score:Math.round(hits.length/all.length*100),stage:0,draft:''};
+});
+const $=id=>document.getElementById(id);
+const fields=['query','track','country'];
+let tab=0, selected=0;
+function results(){
+ const q=$('query').value.toLowerCase().trim();
+ return jobs.filter(j=>(!tab||j.stage===tab)&&(!$('track').value||$('track').value===j.track)&&(!$('country').value||$('country').value===j.country)&&[j.city,j.title,j.org,j.country,...j.hits,...j.gaps].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.score-a.score);
+}
+function template(j){
+ return 'Dear '+j.org+' team,\n\nI am applying for the '+j.title+' role in '+j.city+'. I would welcome the opportunity to '+j.goal+'.\n\n'+({
+ Teaching:'In my statistics classes, I ask students to explain a result to someone who has never written code. I would bring this approach to your teaching programme.',
+ Research:'My doctoral work focused on crop data. I especially enjoy comparing evidence across studies and making the analysis clear enough for another group to reproduce.',
+ Industry:'I have built research software to help colleagues interpret crop data. I would bring that experience to a team that needs reliable, understandable analytical tools.'
+ })[j.track]+' My background includes '+j.hits.slice(0,2).join(' and ')+'.\n\nThank you for considering my application.\nAlex Morgan';
+}
+function tags(list){return list.map(s=>'<span>'+s+'</span>').join('')}
+function render(){
+ const rows=results();
+ if(!rows.some(j=>j.id===selected)) selected=rows.length?rows[0].id:-1;
+ $('tabs').innerHTML=['Explore','Review','Approved'].map((s,i)=>'<button data-tab="'+i+'" aria-pressed="'+(i===tab)+'">'+s+' <span class="count">'+jobs.filter(j=>!i||j.stage===i).length+'</span></button>').join('');
+ $('list').innerHTML=rows.map(j=>'<button class="card" data-job="'+j.id+'" aria-pressed="'+(j.id===selected)+'"><span class="row"><span class="org"><span class="mark c'+['Teaching','Research','Industry'].indexOf(j.track)+'">'+j.org.split(' ').slice(0,2).map(s=>s[0]).join('')+'</span>'+j.org+'</span><span class="score push">'+j.score+'% match</span></span><strong>'+j.title+'</strong><small>'+j.city+', '+j.country+' · '+j.track+['',' · In review',' · Approved'][j.stage]+'</small></button>').join('');
+ const j=jobs[selected];
+ $('detail').hidden=!j;
+ if(!j){
+  $('list').innerHTML='<div class="empty"><h2>'+(!tab?'No matching roles':tab===1?'No drafts here yet':'No approvals here yet')+'</h2><p>Explore all sample roles to choose a job or change your filters.</p><br><button data-action="all">Explore all roles</button></div>';
+  return;
+ }
+ $('detail').innerHTML='<div class="row"><span class="label">'+['Match details','Review draft','Demo approval'][j.stage]+'</span><span class="push score">'+j.hits.length+' of 5 skills</span></div><h2>'+j.title+'</h2><div class="sub">'+j.org+' · '+j.city+', '+j.country+'</div>'+
+ (j.stage===0?'<h3>About the role</h3><p>Join the team to '+j.goal+'.</p><h3>Matching skills</h3><div class="tags">'+tags(j.hits)+'</div><h3>Before applying</h3><div class="note">'+(j.gaps.length?'Missing from the sample profile: '+j.gaps.join(', ')+'. ':'')+j.check+'</div><div class="actions"><button class="primary" data-action="draft">Prepare draft →</button></div>':
+ '<p class="note">'+(j.stage===1?'Edit this fictional letter before approving. Keep personal details out of the demo.':'Approved in this demo. Nothing was sent to the employer.')+'</p><textarea aria-label="Sample cover letter" id="letter" '+(j.stage===2?'readonly':'')+'></textarea><div class="row actions">'+(j.stage===1?'<button class="primary" data-action="approve">Approve simulation</button><button data-action="discard">Discard</button>':'<button data-action="edit">Reopen draft</button><button class="primary" data-action="all">Explore jobs</button>')+'</div>');
+ if(j.stage){
+  const box=$('letter');box.value=j.draft;
+  if(j.stage===1)box.oninput=()=>{j.draft=box.value;document.querySelector('[data-action=approve]').disabled=!j.draft.trim()};
+  if(j.stage===1)box.oninput();
+ }
+}
+function clearFilters(){fields.forEach(id=>$(id).value='')}
+function act(a){
+ const j=jobs[selected];
+ if(a==='all'||a==='reset'){if(a==='reset')jobs.forEach(x=>{x.stage=0;x.draft=''});clearFilters();tab=0;selected=0}
+ else if(!j)return;
+ else if(a==='draft'){j.draft=template(j);tab=j.stage=1}
+ else if(a==='approve'&&j.draft.trim()){tab=j.stage=2}
+ else if(a==='edit'){tab=j.stage=1}
+ else if(a==='discard'){j.draft='';tab=j.stage=0}
+ render();
+}
+fields.forEach(id=>$(id).addEventListener('input',()=>{render();$('list').scrollTop=0}));
+$('profile').onclick=()=>$('person').showModal();
+$('skills').innerHTML=tags(skills);
+$('clear').onclick=()=>{clearFilters();render()};
+$('reset').onclick=()=>act('reset');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-job],button[data-tab],button[data-action]');
+ if(!b)return;
+ if(b.dataset.job!==undefined){selected=Number(b.dataset.job);render();$('detail').focus()}
+ if(b.dataset.tab!==undefined){tab=Number(b.dataset.tab);clearFilters();render();$('list').scrollTop=0}
+ if(b.dataset.action){act(b.dataset.action);if(!$('detail').hidden)$('detail').focus()}
+});
+render();
+</script>
+</body>
+</html>
